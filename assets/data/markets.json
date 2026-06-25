@@ -1,0 +1,91 @@
+{
+  "Andhra Pradesh": [
+    "Guntur Mirchi Yard",
+    "Ongole Market Yard",
+    "Tenali Market Yard"
+  ],
+
+  "Telangana": [
+    "Bowenpally Market",
+    "Gudimalkapur Market",
+    "Warangal Market Yard"
+  ],
+
+  "Karnataka": [
+    "Bengaluru APMC Yard",
+    "Mysuru Market Yard",
+    "Hubballi APMC"
+  ],
+
+  "Tamil Nadu": [
+    "Koyambedu Market",
+    "Madurai Market",
+    "Coimbatore Market"
+  ],
+
+  "Kerala": [
+    "Kochi Market",
+    "Thrissur Market",
+    "Kozhikode Market"
+  ],
+
+  "Maharashtra": [
+    "Lasalgaon Onion Market",
+    "Pune APMC Market",
+    "Nagpur Market"
+  ],
+
+  "Gujarat": [
+    "Unjha Market Yard",
+    "Rajkot APMC",
+    "Ahmedabad Market"
+  ],
+
+  "Punjab": [
+    "Khanna Grain Market",
+    "Ludhiana Market",
+    "Amritsar Market"
+  ],
+
+  "Haryana": [
+    "Karnal Market",
+    "Sirsa Market",
+    "Hisar Market"
+  ],
+
+  "Uttar Pradesh": [
+    "Kanpur Market",
+    "Lucknow Market",
+    "Varanasi Market"
+  ],
+
+  "Madhya Pradesh": [
+    "Neemuch Mandi",
+    "Indore Market",
+    "Bhopal Market"
+  ],
+
+  "Rajasthan": [
+    "Kota Market",
+    "Jaipur Market",
+    "Sri Ganganagar Market"
+  ],
+
+  "Bihar": [
+    "Patna Market",
+    "Muzaffarpur Market",
+    "Purnia Market"
+  ],
+
+  "West Bengal": [
+    "Kolkata Market",
+    "Siliguri Market",
+    "Malda Market"
+  ],
+
+  "Odisha": [
+    "Cuttack Market",
+    "Sambalpur Market",
+    "Balasore Market"
+  ]
+}
