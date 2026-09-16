@@ -3,27 +3,32 @@ import 'app_colors.dart';
 import 'login_screen.dart';
 
 void main() {
-  runApp(const KrishiMitraApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const BhoomiQApp());
 }
 
-class KrishiMitraApp extends StatelessWidget {
-  const KrishiMitraApp({super.key});
+class BhoomiQApp extends StatelessWidget {
+  const BhoomiQApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'BhoomiQ',
       debugShowCheckedModeBanner: false,
-      title: 'Krishi Mitra',
+
       theme: ThemeData(
-        scaffoldBackgroundColor: kBgLight,
         useMaterial3: true,
+        fontFamily: 'Poppins',
+
+        scaffoldBackgroundColor: kBgLight,
+
         colorScheme: ColorScheme.fromSeed(
           seedColor: kPrimaryGreen,
           primary: kPrimaryGreen,
           secondary: kGold,
         ),
-        fontFamily: 'Roboto',
       ),
+
       home: const LoginScreen(),
     );
   }

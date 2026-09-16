@@ -19,18 +19,12 @@ class SearchMarketBar extends StatelessWidget {
         onChanged: onChanged,
         decoration: InputDecoration(
           hintText: "Search Market...",
-          prefixIcon: const Icon(Icons.search),
-          suffixIcon: controller.text.isNotEmpty
-              ? IconButton(
-                  icon: const Icon(Icons.clear),
-                  onPressed: () {
-                    controller.clear();
-                    onChanged('');
-                  },
-                )
-              : null,
+          prefixIcon: const Icon(
+            Icons.search,
+            color: Colors.green,
+          ),
           filled: true,
-          fillColor: Colors.grey.shade100,
+          fillColor: Colors.white,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(15),
             borderSide: BorderSide.none,

@@ -234,7 +234,7 @@ class _StormRow extends StatelessWidget {
       decoration: BoxDecoration(
         color: kCard,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: kPriceRed.withOpacity(0.4)),
+        border: Border.all(color: kPriceRed.withValues(alpha: 0.4)),
       ),
       child: Row(
         children: [

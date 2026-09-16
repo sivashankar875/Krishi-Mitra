@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Krishi Mitra — Marketplace theme
+/// BhoomIQ — ...Marketplace theme
 /// Bright-green e-commerce style: white cards on a soft grey-green
 /// background, deep green header/nav, single red accent reserved for
 /// price tags only.
