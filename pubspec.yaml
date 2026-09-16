@@ -1,4 +1,4 @@
-name: krishi_mitra
+name: bhoomiq
 description: A new Flutter project.
 publish_to: 'none'
 
@@ -6,7 +6,6 @@ version: 1.0.0+1
 
 environment:
   sdk: ^3.12.2
-
 dependencies:
   flutter:
     sdk: flutter
@@ -28,10 +27,11 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/data/
+    - assets/images/
     - assets/icon/
+    - assets/data/
 
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/icon/app_icon_safe.png"
+  image_path: "assets/icon/app_icon.png"

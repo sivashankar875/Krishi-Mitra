@@ -63,7 +63,7 @@ class _OtpScreenState extends State<OtpScreen> {
 
     // After login succeeds, go to your existing Weather screen.
     Navigator.of(context).pushReplacement(
-  MaterialPageRoute(builder: (_) => const HomeScreen()),
+      MaterialPageRoute(builder: (_) => const HomeScreen()),
     );
   }
 
@@ -83,139 +83,209 @@ class _OtpScreenState extends State<OtpScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: kWheat,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 28),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 12),
-
-              // Back / change number.
-              InkWell(
-                onTap: () => Navigator.of(context).pop(),
-                borderRadius: BorderRadius.circular(8),
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 8),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.arrow_back, color: kLeafDark, size: 20),
-                      SizedBox(width: 6),
-                      Text(
-                        "Change number",
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          color: kLeafDark,
+      body: Stack(
+        children: [
+          // Full-screen background photo, fully visible (no wash
+          // gradient over it).
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/otp_bng.png',
+              fit: BoxFit.cover,
+              filterQuality: FilterQuality.high,
+              errorBuilder: (context, error, stackTrace) {
+                // TEMPORARY DEBUG VIEW — shows the exact loading
+                // error on screen so you can see why the asset
+                // isn't found. Once it loads correctly, you can
+                // delete the Center/Text below and just keep the
+                // gradient Container as a quiet fallback.
+                return Container(
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [kWheat, kSage],
+                    ),
+                  ),
+                  child: Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Text(
+                        'Image failed to load:\n$error',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Colors.black87,
+                          fontSize: 11,
                         ),
                       ),
-                    ],
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 24),
-              const Center(child: Text("🌱", style: TextStyle(fontSize: 44))),
-              const SizedBox(height: 20),
-
-              const Center(
-                child: Text(
-                  "Enter the 4-digit code",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 21,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.black87,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 6),
-              Center(
-                child: Text(
-                  "Sent by SMS to ${widget.phoneNumber}",
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 14, color: kSubtleText),
-                ),
-              ),
-
-              const SizedBox(height: 30),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(4, (i) => _otpBox(i)),
-              ),
-
-              const SizedBox(height: 30),
-
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: _code.length == 4 && !_verifying ? _verify : null,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: kTerracotta,
-                    disabledBackgroundColor: kTerracotta.withValues(alpha: 0.45),
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 18),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
                     ),
-                    elevation: 0,
                   ),
-                  child: _verifying
-                      ? const SizedBox(
-                          height: 22,
-                          width: 22,
-                          child: CircularProgressIndicator(
-                            color: Colors.white,
-                            strokeWidth: 2.5,
-                          ),
-                        )
-                      : const Text(
-                          "Verify & Continue",
-                          style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                ),
-              ),
+                );
+              },
+            ),
+          ),
 
-              const SizedBox(height: 18),
+          // Same layout on every screen size: back button pinned to
+          // the top-left, then the form floats in a white card over
+          // the fully-visible photo.
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 8),
 
-              Center(
-                child: RichText(
-                  text: TextSpan(
-                    style: const TextStyle(fontSize: 13.5, color: kSubtleText),
-                    children: [
-                      const TextSpan(text: "Didn't get the code? "),
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-                        child: GestureDetector(
-                          onTap: _secondsLeft == 0
-                              ? () {
-                                  // TODO: trigger resend OTP API call.
-                                  _startTimer();
-                                }
-                              : null,
-                          child: Text(
-                            _secondsLeft == 0
-                                ? "Resend code"
-                                : "Resend in 0:${_secondsLeft.toString().padLeft(2, '0')}",
-                            style: const TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w700,
-                              color: kTerracottaDark,
+                  // Back / change number — pinned to the top.
+                  InkWell(
+                    onTap: () => Navigator.of(context).pop(),
+                    borderRadius: BorderRadius.circular(10),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.9),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.arrow_back, color: kLeafDark, size: 18),
+                          const SizedBox(width: 6),
+                          Text(
+                            "Change number",
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: kLeafDark,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+
+                  Expanded(
+                    child: Center(
+                      child: SingleChildScrollView(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 420),
+                          child: Container(
+                            padding: const EdgeInsets.fromLTRB(24, 30, 24, 26),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.97),
+                              borderRadius: BorderRadius.circular(28),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.18),
+                                  blurRadius: 30,
+                                  offset: const Offset(0, 14),
+                                ),
+                              ],
+                            ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  "Enter the 4-digit code",
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.black87,
+                                  ),
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  "Sent by SMS to ${widget.phoneNumber}",
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(fontSize: 13, color: kSubtleText),
+                                ),
+
+                                const SizedBox(height: 26),
+
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: List.generate(4, (i) => _otpBox(i)),
+                                ),
+
+                                const SizedBox(height: 26),
+
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: ElevatedButton(
+                                    onPressed: _code.length == 4 && !_verifying ? _verify : null,
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: kTerracotta,
+                                      disabledBackgroundColor: kTerracotta.withValues(alpha: 0.45),
+                                      foregroundColor: Colors.white,
+                                      padding: const EdgeInsets.symmetric(vertical: 16),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                      elevation: 0,
+                                    ),
+                                    child: _verifying
+                                        ? const SizedBox(
+                                            height: 20,
+                                            width: 20,
+                                            child: CircularProgressIndicator(
+                                              color: Colors.white,
+                                              strokeWidth: 2.5,
+                                            ),
+                                          )
+                                        : Text(
+                                            "Verify & Continue",
+                                            style: TextStyle(
+                                              fontSize: 15.5,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                  ),
+                                ),
+
+                                const SizedBox(height: 16),
+
+                                RichText(
+                                  textAlign: TextAlign.center,
+                                  text: TextSpan(
+                                    style: TextStyle(fontSize: 12.5, color: kSubtleText),
+                                    children: [
+                                      const TextSpan(text: "Didn't get the code? "),
+                                      WidgetSpan(
+                                        alignment: PlaceholderAlignment.middle,
+                                        child: GestureDetector(
+                                          onTap: _secondsLeft == 0
+                                              ? () {
+                                                  // TODO: trigger resend OTP API call.
+                                                  _startTimer();
+                                                }
+                                              : null,
+                                          child: Text(
+                                            _secondsLeft == 0
+                                                ? "Resend code"
+                                                : "Resend in 0:${_secondsLeft.toString().padLeft(2, '0')}",
+                                            style: TextStyle(
+                                              fontSize: 12.5,
+                                              fontWeight: FontWeight.w700,
+                                              color: kTerracottaDark,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
                       ),
-                    ],
+                    ),
                   ),
-                ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -225,15 +295,15 @@ class _OtpScreenState extends State<OtpScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 5),
       child: SizedBox(
-        width: 52,
-        height: 60,
+        width: 50,
+        height: 58,
         child: TextField(
           controller: _controllers[index],
           focusNode: _focusNodes[index],
           textAlign: TextAlign.center,
           keyboardType: TextInputType.number,
           maxLength: 1,
-          style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
+          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
           decoration: InputDecoration(
             counterText: '',
             filled: true,
